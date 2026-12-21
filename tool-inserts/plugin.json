@@ -1,7 +1,7 @@
 {
   "id": "tool-inserts",
   "name": "Tool Inserts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Shadow-board tool holders: insert blocks for 42 mm-grid bins or drawers, snug pockets cut from a sketched or DXF tool outline with clearance, finger notches and label recesses.",
   "capabilities": [
@@ -97,7 +97,8 @@
               "x-solidcraft-visible-when": {
                 "field": "sizing",
                 "eq": "grid"
-              }
+              },
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "clearance": {
               "type": "number",
@@ -110,7 +111,8 @@
               "x-solidcraft-visible-when": {
                 "field": "sizing",
                 "eq": "grid"
-              }
+              },
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "width": {
               "type": "number",
@@ -134,7 +136,8 @@
               "x-solidcraft-visible-when": {
                 "field": "sizing",
                 "eq": "custom"
-              }
+              },
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "height": {
               "type": "number",
@@ -209,7 +212,8 @@
               "minimum": 0,
               "maximum": 5,
               "unit": "mm",
-              "x-solidcraft-section": "Pocket"
+              "x-solidcraft-section": "Pocket",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "depth": {
               "type": "number",
@@ -218,7 +222,8 @@
               "default": 10,
               "minimum": 0.5,
               "maximum": 300,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "rim_chamfer": {
               "type": "number",
@@ -330,7 +335,8 @@
               "default": 10,
               "minimum": 0.5,
               "maximum": 200,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             }
           },
           "x-solidcraft-submit-label": "Cut Finger Notch",
@@ -387,7 +393,8 @@
               "default": 0.6,
               "minimum": 0.2,
               "maximum": 10,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tool-inserts#readme"
             },
             "corner_radius": {
               "type": "number",

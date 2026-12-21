@@ -3,7 +3,7 @@
   "id": "tool-inserts",
   "name": "Tool Inserts",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Shadow-board tool holders: grid-bin or drawer insert blocks, snug pockets from a sketched or DXF tool outline, finger notches and label recesses.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "tool-inserts-0.1.0.zip",
+      "asset": "tool-inserts-0.1.1.zip",
       "role": "package"
     },
     {
