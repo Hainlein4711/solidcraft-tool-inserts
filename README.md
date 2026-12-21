@@ -58,6 +58,12 @@ Gridfinity plugins build bins and baseplates but no custom tool cut-outs; Tool I
 
 `build.sh` runs the unit tests, builds the component and runs `solidcraft-cli plugin check` and `solidcraft-cli plugin test tool-inserts --require-cases` on the test designs in `tool-inserts/tests/`. On Windows set `WGPU_BACKEND=dx12` if `solidcraft-cli` crashes. `node scripts/check-docs.mjs` and `node scripts/check-dialogs.mjs tool-inserts` check this README and the dialogs against the plugin.
 
+## Works well with
+
+- **[Wall Mounts](https://workshop.solidcraft.io/plugin/hainlein/wall-mounts)** — Mount tool trays and racks onto SKÅDIS, openGrid, HSW, or French cleat walls.
+- **[Board Game Inserts](https://workshop.solidcraft.io/plugin/hainlein/boardgame-inserts)** — Generate parametric card and token trays using the same clean drawer-insert workflow.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Run printability preflight checks and estimate filament usage for large drawer sets.
+
 ## Feedback
 
 Found a bug, or a tool outline that will not pocket? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-tool-inserts/issues). Every comment is read and answered.
