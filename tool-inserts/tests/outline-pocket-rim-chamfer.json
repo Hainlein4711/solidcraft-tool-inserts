@@ -1,0 +1,32 @@
+{
+  "entry": "outline-pocket",
+  "design": "insert-with-outline.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 3,
+        "index": 0
+      }
+    ],
+    "target": [
+      {
+        "type": "body",
+        "name": "Insert"
+      }
+    ],
+    "rim_chamfer": 1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "rim_chamfer": 1.0,
+        "removed_mm3": 14122.177
+      }
+    },
+    "model": {
+      "body_count": 1
+    },
+    "tolerance": 0.001
+  }
+}

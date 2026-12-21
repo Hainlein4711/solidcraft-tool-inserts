@@ -1,0 +1,5 @@
+{
+  "entry": "insert-block",
+  "params": {"units_x": 1, "units_y": 1, "corner_radius": 19},
+  "expect": {"error": "invalid_input", "message": "must be at most 18.925 mm for a 38.85 × 38.85 mm insert"}
+}

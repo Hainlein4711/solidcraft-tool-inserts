@@ -1,0 +1,73 @@
+# Tool Inserts for SolidCraft
+
+![Tool Inserts overview](images/workshop-card.png)
+
+Shadow-board tool holders for [SolidCraft](https://solidcraft.io/): make a block that drops into a 42 mm-grid bin (Gridfinity-compatible) or fits a drawer, cut a snug pocket from the outline of a tool — drawn as a closed sketch or brought in with SolidCraft's own **Insert DXF** — add finger notches to lift the tool out and a recess for a label. Every tool fits its place, and a missing one shows at a glance.
+
+**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+
+## Install
+
+1. **SolidCraft Workshop:** Open [Tool Inserts on SolidCraft Workshop](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts) and click **Open in SolidCraft**.
+2. **Or Install from URL:** In SolidCraft choose **Preferences › Plugins › Install from URL…** and enter:
+   ```text
+   Hainlein4711/solidcraft-tool-inserts
+   ```
+
+The plugin requests no folder access, no command groups, and no network permissions.
+
+## Tools
+
+| Tool | In the Tool Inserts drop-down | Description |
+|---|---|---|
+| `insert-block` | **Insert Block** | A plain block to cut pockets into: sized in 42 mm grid units to drop **into** a bin (`units × 42 − 0.5 − 2 × wall − clearance`, wall `1.2 mm` and clearance `0.25 mm` by default), or any width × depth for a drawer or tray; height in mm, optional rounded corners. It makes no grid feet: it is the insert, not the bin. |
+| `outline-pocket` | **Outline Pocket** | Pick the tool's outline (one or more closed sketch regions) and the block (or the face to cut down from). The pocket is the outline grown by `clearance` per side (default `0.5 mm`), `depth` deep (default `10 mm`, at least `0.4 mm` floor left), with an optional 45° rim chamfer. |
+| `finger-notch` | **Finger Notch** | Click the pocket's rim where a finger should go: one round notch (or slot) per pick, centred on the clicked point, cut down from the top face. A slot runs across the rim edge, or along it with **Slot turn** `90°`. |
+| `label-recess` | **Label Recess** | A shallow rounded rectangle (default `40 × 12 × 0.6 mm`) centred on a clicked point of a flat face, for a printed or written label strip. |
+
+### How to make a shadow-board insert
+
+1. Run **Insert Block** (or use any tray or drawer body you already have).
+2. Draw the tool's outline as a closed sketch, or bring in a traced outline with **Sketch › Insert › Insert DXF**. The sketch may lie on the block's top or on any plane parallel to it (for example XY under the block); the pocket is cut from the block's top all the same.
+3. Run **Outline Pocket**: in **Tool outline** click the outline's region, in **Block or face** click the block. The cuts are ordinary Extrude features of the outline sketch: the outline itself and a clearance band of `clearance` outside it (corners stay sharp, as the outline's offset meets), plus the chamfer cut when asked for.
+4. Run **Finger Notch** and click the rim edges where the notches go, then **Label Recess** for a label next to the pocket.
+
+The outline must be a closed region: SolidCraft only offers closed regions as profiles. A DXF from a scan or a tracing app often has small gaps; close them in the sketch first. Outline Pocket refuses a face that is not flat or not parallel to the outline's sketch, a depth that leaves no floor, and an outline that cuts nothing.
+
+Outline Pocket, Finger Notch and Label Recess change an existing part. SolidCraft does not re-run plugin tools: if you later change the block (its height, its size), run the tool again on the changed part.
+
+### Where it fits next to other plugins
+
+Gridfinity plugins build bins and baseplates but no custom tool cut-outs; Tool Inserts makes the insert that goes into such a bin and cuts the tool's shape into it. FDM Toolkit's `fit-pocket` cuts a pocket from a 3D body of the part; Tool Inserts cuts from a 2D outline, so a photo tracing or a DXF is all you need — no 3D model of the tool.
+
+## Previews
+
+| Wrench pocket with two finger notches | Grid insert block |
+|---|---|
+| ![Wrench pocket with finger notches](images/wrench-pocket.png) | ![Insert block for a 2 × 1 bin](images/insert-block.png) |
+
+| Slot notch along the rim | Label recess |
+|---|---|
+| ![Slot-shaped finger notch](images/slot-notch.png) | ![Label recess next to the pocket](images/label-recess.png) |
+
+## Build & Test
+
+```sh
+./build.sh
+```
+
+`build.sh` runs the unit tests, builds the component and runs `solidcraft-cli plugin check` and `solidcraft-cli plugin test tool-inserts --require-cases` on the test designs in `tool-inserts/tests/`. On Windows set `WGPU_BACKEND=dx12` if `solidcraft-cli` crashes. `node scripts/check-docs.mjs` and `node scripts/check-dialogs.mjs tool-inserts` check this README and the dialogs against the plugin.
+
+## Feedback
+
+Found a bug, or a tool outline that will not pocket? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-tool-inserts/issues). Every comment is read and answered.
+
+## Support
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/hainlein) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00.svg?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/spookyger0)
+
+Tool Inserts is free and open-source (`MIT OR Apache-2.0`). If it saves you time or helps with your projects, you can optionally support its development on [Ko-fi](https://ko-fi.com/hainlein) or [Buy Me a Coffee](https://www.buymeacoffee.com/spookyger0).
+
+## Licence
+
+MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

@@ -1,0 +1,6 @@
+{
+  "entry": "label-recess",
+  "design": "insert-pocketed.sc",
+  "params": {"face": [{"type": "edge", "body": "Insert", "index": 9, "point": [55, 25, 15]}]},
+  "expect": {"error": "invalid_input", "message": "pick faces"}
+}

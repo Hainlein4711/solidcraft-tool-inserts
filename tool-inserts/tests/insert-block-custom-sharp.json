@@ -1,0 +1,9 @@
+{
+  "entry": "insert-block",
+  "params": {"sizing": "custom", "width": 120, "depth": 60, "height": 20, "corner_radius": 0},
+  "expect": {
+    "reply": {"result": {"sizing": "custom", "width": 120.0, "depth": 60.0, "height": 20.0}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 144000.0}},
+    "tolerance": 0.001
+  }
+}

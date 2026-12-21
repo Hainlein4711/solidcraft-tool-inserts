@@ -1,0 +1,9 @@
+{
+  "entry": "insert-block",
+  "params": {},
+  "expect": {
+    "reply": {"result": {"body": "Tool insert", "sizing": "grid", "units": [2, 1], "width": 80.85, "depth": 38.85, "height": 15.0, "corner_radius": 2.0}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 47063.833059}},
+    "tolerance": 0.001
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "entry": "outline-pocket",
+  "design": "insert-with-outline.sc",
+  "params": {
+    "outline": [{"type": "profile", "sketch": 3, "index": 0}],
+    "target": [{"type": "face", "body": "Insert", "index": 1, "point": [0, 20, 7]}]
+  },
+  "expect": {"error": "invalid_input", "message": "the face to cut into must be parallel to the outline's sketch"}
+}

@@ -1,0 +1,10 @@
+{
+  "entry": "outline-pocket",
+  "design": "insert-with-outline.sc",
+  "params": {
+    "outline": [{"type": "profile", "sketch": 3, "index": 0}],
+    "target": [{"type": "body", "name": "Insert"}],
+    "depth": 15
+  },
+  "expect": {"error": "invalid_input", "message": "must leave a floor: the body is 15 mm thick below the rim, so at most 14.6 mm"}
+}

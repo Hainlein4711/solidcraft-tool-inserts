@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Label Recess</title>
+  <path d="M10 16 L54 16 L54 48 L10 48 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 24 L48 24 L48 40 L16 40 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 32 L42 32" fill="none" stroke="#c06f00" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "entry": "outline-pocket",
+  "design": "insert-with-outline.sc",
+  "params": {
+    "outline": [{"type": "profile", "sketch": 3, "index": 4}],
+    "target": [{"type": "body", "name": "Insert"}]
+  },
+  "expect": {"error": "invalid_input", "message": "sketch 3 has no profile 4; pick a closed region of it"}
+}

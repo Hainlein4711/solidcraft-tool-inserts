@@ -1,0 +1,13 @@
+{
+  "entry": "outline-pocket",
+  "design": "insert-with-outline.sc",
+  "params": {
+    "outline": [{"type": "profile", "sketch": 3, "index": 0}],
+    "target": [{"type": "body", "name": "Insert"}]
+  },
+  "expect": {
+    "reply": {"result": {"body": "Insert", "rim_face": 0, "profiles": 1, "clearance": 0.5, "depth": 10.0, "rim_chamfer": 0.0, "removed_mm3": 13985.0}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 57554.333885}},
+    "tolerance": 0.001
+  }
+}

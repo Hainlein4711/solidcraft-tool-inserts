@@ -1,0 +1,421 @@
+{
+  "id": "tool-inserts",
+  "name": "Tool Inserts",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Shadow-board tool holders: insert blocks for 42 mm-grid bins or drawers, snug pockets cut from a sketched or DXF tool outline with clearance, finger notches and label recesses.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "tool-inserts.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "model.edges",
+      "sketch.inspect",
+      "sketch.create",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.slot.center_point",
+      "sketch.finish",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Tool Inserts",
+        "entries": [
+          "insert-block",
+          "outline-pocket",
+          "finger-notch",
+          "label-recess"
+        ],
+        "icon": "icons/tool-inserts.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "insert-block",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Insert Block",
+          "description": "A plain block to cut tool pockets into: sized to drop into a 42 mm-grid bin, or to any size for a drawer or tray.",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "sizing": {
+              "type": "string",
+              "title": "Size by",
+              "default": "grid",
+              "oneOf": [
+                {
+                  "const": "grid",
+                  "title": "Bin grid units (42 mm, Gridfinity-compatible)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom width × depth"
+                }
+              ],
+              "x-solidcraft-section": "Footprint"
+            },
+            "units_x": {
+              "type": "integer",
+              "title": "Bin units X",
+              "description": "The bin's size along X in 42 mm grid units.",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 12,
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "grid"
+              }
+            },
+            "units_y": {
+              "type": "integer",
+              "title": "Bin units Y",
+              "description": "The bin's size along Y in 42 mm grid units.",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 12,
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "grid"
+              }
+            },
+            "wall": {
+              "type": "number",
+              "title": "Bin wall",
+              "description": "Wall thickness of the bin the insert drops into.",
+              "default": 1.2,
+              "minimum": 0.4,
+              "maximum": 5,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "grid"
+              }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "description": "Play between insert and bin walls, both sides together. Size = units × 42 − 0.5 − 2 × wall − clearance.",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 3,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "grid"
+              }
+            },
+            "width": {
+              "type": "number",
+              "title": "Width (X)",
+              "default": 80,
+              "minimum": 10,
+              "maximum": 600,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "custom"
+              }
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth (Y)",
+              "default": 40,
+              "minimum": 10,
+              "maximum": 600,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sizing",
+                "eq": "custom"
+              }
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "default": 15,
+              "minimum": 2,
+              "maximum": 300,
+              "unit": "mm",
+              "x-solidcraft-section": "Height & corners"
+            },
+            "corner_radius": {
+              "type": "number",
+              "title": "Corner radius",
+              "description": "Rounds the four upright corners. 0 = sharp. At most half the shorter side less 0.5 mm.",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Insert Block",
+          "x-solidcraft-icon": "icons/insert-block.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "outline-pocket",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Outline Pocket",
+          "description": "Cut a tool's outline (a closed sketch region, drawn or from Insert DXF) into a block, grown by a clearance, from the block's top or a picked face.",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "outline",
+            "target"
+          ],
+          "properties": {
+            "outline": {
+              "type": "array",
+              "title": "Tool outline",
+              "description": "Closed sketch regions to pocket. The sketch must be parallel to the face cut into.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              },
+              "x-solidcraft-section": "Selection"
+            },
+            "target": {
+              "type": "array",
+              "title": "Block or face",
+              "description": "The body to cut into (its top is used) or the flat face to cut down from.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body",
+                  "face"
+                ]
+              }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side",
+              "description": "How far the pocket wall stands off the outline all round.",
+              "default": 0.5,
+              "minimum": 0,
+              "maximum": 5,
+              "unit": "mm",
+              "x-solidcraft-section": "Pocket"
+            },
+            "depth": {
+              "type": "number",
+              "title": "Pocket depth",
+              "description": "At least 0.4 mm of material must stay under the pocket.",
+              "default": 10,
+              "minimum": 0.5,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "rim_chamfer": {
+              "type": "number",
+              "title": "Rim chamfer",
+              "description": "45° lead-in round the pocket's rim. 0 = sharp rim.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 5,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Outline Pocket",
+          "x-solidcraft-icon": "icons/outline-pocket.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "finger-notch",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Finger Notch",
+          "description": "Cut round or slot-shaped finger notches at picked points of a pocket's rim, so the tool can be lifted out.",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "rim"
+          ],
+          "properties": {
+            "rim": {
+              "type": "array",
+              "title": "Rim edges",
+              "description": "Click the pocket's rim where each notch goes: one notch per pick, centred on the clicked point.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "edge"
+                ]
+              },
+              "x-solidcraft-section": "Selection"
+            },
+            "face": {
+              "type": "array",
+              "title": "Top face (optional)",
+              "description": "The face the notches go down from. Empty: the flat face along each edge that faces most upwards.",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "shape": {
+              "type": "string",
+              "title": "Shape",
+              "default": "round",
+              "oneOf": [
+                {
+                  "const": "round",
+                  "title": "Round"
+                },
+                {
+                  "const": "slot",
+                  "title": "Slot"
+                }
+              ],
+              "x-solidcraft-section": "Notch geometry"
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Diameter / slot width",
+              "default": 20,
+              "minimum": 5,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "length": {
+              "type": "number",
+              "title": "Slot length",
+              "description": "Overall length, longer than the width.",
+              "default": 35,
+              "minimum": 5,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "eq": "slot"
+              }
+            },
+            "angle": {
+              "type": "number",
+              "title": "Slot turn",
+              "description": "0 = the slot runs across the rim edge; 90 = along it.",
+              "default": 0,
+              "minimum": -90,
+              "maximum": 90,
+              "unit": "°",
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "eq": "slot"
+              }
+            },
+            "depth": {
+              "type": "number",
+              "title": "Notch depth",
+              "description": "Usually the pocket's depth.",
+              "default": 10,
+              "minimum": 0.5,
+              "maximum": 200,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Finger Notch",
+          "x-solidcraft-icon": "icons/finger-notch.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "label-recess",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Label Recess",
+          "description": "Cut a shallow recess for a label strip, centred on a picked point of a flat face.",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Position",
+              "description": "Click the face where the label's centre goes.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Position"
+            },
+            "width": {
+              "type": "number",
+              "title": "Label width",
+              "default": 40,
+              "minimum": 5,
+              "maximum": 300,
+              "unit": "mm",
+              "x-solidcraft-section": "Recess size"
+            },
+            "height": {
+              "type": "number",
+              "title": "Label height",
+              "default": 12,
+              "minimum": 3,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "depth": {
+              "type": "number",
+              "title": "Recess depth",
+              "default": 0.6,
+              "minimum": 0.2,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "corner_radius": {
+              "type": "number",
+              "title": "Corner radius",
+              "description": "0 = sharp; less than half the label height.",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Turn",
+              "description": "0 = the label's long side runs along X (along Y on a face square to X).",
+              "default": 0,
+              "minimum": -180,
+              "maximum": 180,
+              "unit": "°"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Label Recess",
+          "x-solidcraft-icon": "icons/label-recess.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-tool-inserts"
+  }
+}

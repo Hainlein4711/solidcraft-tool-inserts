@@ -1,0 +1,10 @@
+{
+  "entry": "label-recess",
+  "design": "insert-pocketed.sc",
+  "params": {"face": [{"type": "face", "body": "Insert", "index": 0, "point": [50, 32, 15]}], "height": 8},
+  "expect": {
+    "reply": {"result": {"body": "Insert", "width": 40.0, "height": 8.0, "depth": 0.6, "center": [50.0, 32.0, 15.0], "removed_mm3": 191.485}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 57362.848847}},
+    "tolerance": 0.001
+  }
+}

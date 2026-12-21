@@ -1,0 +1,22 @@
+{
+  "entry": "finger-notch",
+  "design": "insert-pocketed.sc",
+  "params": {
+    "rim": [
+      {
+        "type": "edge",
+        "body": "Insert",
+        "index": 54,
+        "point": [
+          20.041381265149106,
+          14,
+          12
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "the edge lies on no upward-facing flat face; pick the face to cut down from as well"
+  }
+}

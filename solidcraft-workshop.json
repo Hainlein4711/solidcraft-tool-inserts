@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "tool-inserts",
+  "name": "Tool Inserts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Shadow-board tool holders: grid-bin or drawer insert blocks, snug pockets from a sketched or DXF tool outline, finger notches and label recesses.",
+  "description": "README.md",
+  "category": "organizers",
+  "tags": [
+    "organizer",
+    "tool-holder",
+    "shadow-board",
+    "drawer-insert",
+    "gridfinity",
+    "bin-insert",
+    "dxf",
+    "workshop",
+    "3d-printing",
+    "storage"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "tool-inserts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/wrench-pocket.png",
+      "role": "image"
+    },
+    {
+      "path": "images/insert-block.png",
+      "role": "image"
+    },
+    {
+      "path": "images/slot-notch.png",
+      "role": "image"
+    },
+    {
+      "path": "images/label-recess.png",
+      "role": "image"
+    }
+  ]
+}

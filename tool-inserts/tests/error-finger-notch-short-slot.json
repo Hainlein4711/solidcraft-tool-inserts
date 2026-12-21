@@ -1,0 +1,6 @@
+{
+  "entry": "finger-notch",
+  "design": "insert-pocketed.sc",
+  "params": {"rim": [{"type": "edge", "body": "Insert", "index": 9, "point": [55, 25, 15]}], "shape": "slot", "diameter": 20, "length": 15},
+  "expect": {"error": "invalid_input", "message": "must be longer than the width (20 mm)"}
+}

@@ -1,0 +1,44 @@
+{
+  "entry": "finger-notch",
+  "design": "insert-pocketed.sc",
+  "params": {
+    "rim": [
+      {
+        "type": "edge",
+        "body": "Insert",
+        "index": 9,
+        "point": [
+          55,
+          25,
+          15
+        ]
+      }
+    ],
+    "shape": "slot",
+    "diameter": 12,
+    "length": 40,
+    "angle": 90,
+    "depth": 8
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "notches": 1,
+        "shape": "slot",
+        "length": 40.0,
+        "centers": [
+          [
+            55.0,
+            25.0,
+            15.0
+          ]
+        ],
+        "removed_mm3": 1796.389
+      }
+    },
+    "model": {
+      "body_count": 1
+    },
+    "tolerance": 0.001
+  }
+}

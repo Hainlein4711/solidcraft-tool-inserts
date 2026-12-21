@@ -1,0 +1,122 @@
+name: Build and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read and compare versions
+        id: version
+        run: |
+          manifest=$(jq -r .version tool-inserts/plugin.json)
+          crate=$(grep -m1 '^version' crate/Cargo.toml | cut -d '"' -f2)
+          if [ "$manifest" != "$crate" ]; then
+            echo "::error::Version in plugin.json ($manifest) and crate/Cargo.toml ($crate) differ"
+            exit 1
+          fi
+          listing=$(jq -r .version solidcraft-workshop.json)
+          package=$(jq -r '.files[] | select(.role == "package") | .asset' solidcraft-workshop.json)
+          if [ "$listing" != "$manifest" ] || [ "$package" != "tool-inserts-$manifest.zip" ]; then
+            echo "::error::solidcraft-workshop.json does not match version $manifest (version: $listing, package: $package)"
+            exit 1
+          fi
+          echo "version=$manifest" >> "$GITHUB_OUTPUT"
+
+      - name: Check the Workshop listing's limits
+        run: |
+          summary=$(jq -r '.summary | length' solidcraft-workshop.json)
+          tags=$(jq -r '.tags | length' solidcraft-workshop.json)
+          if [ "$summary" -gt 160 ]; then
+            echo "::error::solidcraft-workshop.json: summary has $summary characters; the Workshop takes at most 160"
+            exit 1
+          fi
+          if [ "$tags" -gt 10 ]; then
+            echo "::error::solidcraft-workshop.json: $tags tags; the Workshop takes at most 10"
+            exit 1
+          fi
+
+      - name: Check the README and release notes against the plugin
+        # What the documentation names (entries, ribbon groups, pictures, versions) must exist.
+        run: node scripts/check-docs.mjs
+
+      - name: Check that SolidCraft can draw every command dialog
+        # A field key the app does not accept makes it show "needs to be run from the agent or CLI".
+        run: node scripts/check-dialogs.mjs "$(jq -r .id solidcraft-workshop.json)"
+
+      - name: Install Rust toolchain
+        working-directory: crate
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Unit tests and Clippy
+        working-directory: crate
+        run: |
+          rustup component add clippy
+          cargo test --locked
+          cargo clippy --tests -- -D warnings
+          cargo clippy --target wasm32-unknown-unknown -- -D warnings
+
+      - name: Install wasm-tools
+        run: cargo install --locked wasm-tools
+
+      - name: Build and pack component
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          (cd crate && cargo build --release --target wasm32-unknown-unknown)
+          wasm-tools component new crate/target/wasm32-unknown-unknown/release/tool_inserts.wasm -o tool-inserts/tool-inserts.wasm
+          zip_name="tool-inserts-$VERSION.zip"
+          (cd tool-inserts && zip -rq "../$zip_name" plugin.json tool-inserts.wasm icons)
+          unzip -l "$zip_name"
+          sha256sum "$zip_name" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tool-inserts
+          path: |
+            tool-inserts-*.zip
+            SHA256SUMS.txt
+
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: tool-inserts
+
+      - name: Create release if the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          files=("tool-inserts-$VERSION.zip" SHA256SUMS.txt)
+          sha256sum -c SHA256SUMS.txt
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists, nothing to do."
+            exit 0
+          fi
+          notes="release-notes/$tag.md"
+          if [ -f "$notes" ]; then
+            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --title "Tool Inserts $VERSION" --notes-file "$notes"
+          else
+            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --title "Tool Inserts $VERSION" --generate-notes
+          fi
