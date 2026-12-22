@@ -40,6 +40,10 @@ Outline Pocket, Finger Notch and Label Recess change an existing part. SolidCraf
 
 Gridfinity plugins build bins and baseplates but no custom tool cut-outs; Tool Inserts makes the insert that goes into such a bin and cuts the tool's shape into it. FDM Toolkit's `fit-pocket` cuts a pocket from a 3D body of the part; Tool Inserts cuts from a 2D outline, so a photo tracing or a DXF is all you need — no 3D model of the tool.
 
+## In SolidCraft
+
+![Tool Inserts in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Wrench pocket with two finger notches | Grid insert block |
