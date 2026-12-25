@@ -1,7 +1,7 @@
 {
   "id": "tool-inserts",
   "name": "Tool Inserts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Shadow-board tool holders: insert blocks for 42 mm-grid bins or drawers, snug pockets cut from a sketched or DXF tool outline with clearance, finger notches and label recesses.",
   "capabilities": [
