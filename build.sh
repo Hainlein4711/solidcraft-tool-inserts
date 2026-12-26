@@ -8,6 +8,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/tool_inserts.wasm -o tool-inserts/tool-inserts.wasm
 "$CLI" plugin check tool-inserts
 "$CLI" plugin test tool-inserts --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs tool-inserts
 rm -f tool-inserts.zip
 (cd tool-inserts && zip -rq ../tool-inserts.zip plugin.json tool-inserts.wasm icons)
 echo "done: tool-inserts.zip"
