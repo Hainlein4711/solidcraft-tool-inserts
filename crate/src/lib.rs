@@ -4,6 +4,7 @@ mod common;
 mod geom;
 mod insert_block;
 mod label;
+mod names;
 mod notch;
 mod picks;
 mod pocket;
@@ -21,6 +22,7 @@ mod component {
     use crate::geom;
     use crate::insert_block;
     use crate::label;
+    use crate::names;
     use crate::notch;
     use crate::pocket;
 
@@ -28,6 +30,7 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            names::start();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
             match entry.as_str() {
@@ -65,7 +68,7 @@ mod component {
     }
 
     fn run(command: &str, params: &Value) -> Result<Value, PluginError> {
-        parse(&commands::run(command, &params.to_string())?)
+        parse(&names::run(command, &params.to_string())?)
     }
 
     fn measure() -> Result<Value, PluginError> {
