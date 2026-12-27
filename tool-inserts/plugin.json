@@ -1,7 +1,7 @@
 {
   "id": "tool-inserts",
   "name": "Tool Inserts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Shadow-board tool holders: insert blocks for 42 mm-grid bins or drawers, snug pockets cut from a sketched or DXF tool outline with clearance, finger notches and label recesses.",
   "capabilities": [
@@ -55,6 +55,7 @@
             "sizing": {
               "type": "string",
               "title": "Size by",
+              "description": "Choose bin units to fit a Gridfinity-compatible bin, or enter the width and depth yourself.",
               "default": "grid",
               "oneOf": [
                 {
@@ -123,6 +124,7 @@
             "width": {
               "type": "number",
               "title": "Width (X)",
+              "description": "Outside size of the block from left to right.",
               "default": 80,
               "minimum": 10,
               "maximum": 600,
@@ -135,6 +137,7 @@
             "depth": {
               "type": "number",
               "title": "Depth (Y)",
+              "description": "Outside size of the block from front to back.",
               "default": 40,
               "minimum": 10,
               "maximum": 600,
@@ -148,6 +151,7 @@
             "height": {
               "type": "number",
               "title": "Height",
+              "description": "Height of the block. It must be more than the deepest pocket you want to cut.",
               "default": 15,
               "minimum": 2,
               "maximum": 300,
@@ -287,6 +291,7 @@
             "shape": {
               "type": "string",
               "title": "Shape",
+              "description": "Round makes a circular recess, slot a longer one with round ends.",
               "default": "round",
               "oneOf": [
                 {
@@ -303,6 +308,7 @@
             "diameter": {
               "type": "number",
               "title": "Diameter / slot width",
+              "description": "Diameter of the round notch, or the width of the slot. About 20 mm suits a fingertip.",
               "default": 20,
               "minimum": 5,
               "maximum": 80,
@@ -379,6 +385,7 @@
             "width": {
               "type": "number",
               "title": "Label width",
+              "description": "Width of the label. Add a little so that it goes in easily.",
               "default": 40,
               "minimum": 5,
               "maximum": 300,
@@ -388,6 +395,7 @@
             "height": {
               "type": "number",
               "title": "Label height",
+              "description": "Height of the label. Add a little so that it goes in easily.",
               "default": 12,
               "minimum": 3,
               "maximum": 100,
@@ -396,6 +404,7 @@
             "depth": {
               "type": "number",
               "title": "Recess depth",
+              "description": "How deep the recess goes into the face. Use the thickness of the label or a little more.",
               "default": 0.6,
               "minimum": 0.2,
               "maximum": 10,
