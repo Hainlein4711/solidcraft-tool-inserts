@@ -2,6 +2,7 @@
 
 mod common;
 mod geom;
+mod host;
 mod insert_block;
 mod label;
 mod names;
@@ -13,16 +14,15 @@ mod pocket;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, Call, PlanError};
     use crate::geom;
+    use crate::host::commands;
     use crate::insert_block;
     use crate::label;
-    use crate::names;
     use crate::notch;
     use crate::pocket;
 
@@ -30,22 +30,26 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            names::start();
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
-                "insert-block" => {
-                    let result = run_insert_block(&params);
-                    if result.is_ok() {
-                        let _ = commands::run("view.fit", "{}");
-                    }
-                    result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
+        }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        match entry {
+            "insert-block" => {
+                let result = run_insert_block(&params);
+                if result.is_ok() {
+                    let _ = commands::run("view.fit", "{}");
                 }
-                "outline-pocket" => run_outline_pocket(&params),
-                "finger-notch" => run_finger_notch(&params),
-                "label-recess" => run_label_recess(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
+                result
             }
+            "outline-pocket" => run_outline_pocket(&params),
+            "finger-notch" => run_finger_notch(&params),
+            "label-recess" => run_label_recess(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
         }
     }
 
@@ -68,7 +72,7 @@ mod component {
     }
 
     fn run(command: &str, params: &Value) -> Result<Value, PluginError> {
-        parse(&names::run(command, &params.to_string())?)
+        parse(&commands::run(command, &params.to_string())?)
     }
 
     fn measure() -> Result<Value, PluginError> {
